@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>5п класс</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: aliceblue;
+            color: black;
+            line-height: 1.6; 
+        }
+        header {
+            background: linear-gradient(135deg, #148400, #5cde74);
+            color: white;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto; 
+            padding: 0 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            border-radius: 50%;
+            width: 60px;
+            margin-right: 15px;
+        }
+        a {
+            text-align: center;
+            color: rgb(0, 0, 0);
+        }
+        .m {
+            color: black;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: appear 2s forwards;
+            margin-bottom: 20px;
+        }
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        img {
+            width: 350px;
+            border-radius: 15px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .container1 {
+            text-align: center;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 400px;
+            margin: 20px auto; 
+        }
+        #console {
+            border: 2px solid #0f0;
+            padding: 15px;
+            min-height: 300px;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+        #input {
+            background: transparent;
+            border: none;
+            color: #0f0;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            width: 100%;
+        }
+        .prompt {
+            color: #0ff;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="m" id="game">Игра</h2>
+    <div class="container1">
+        <h2 class="m">Учебная игра</h2>
+        <h3 class="m">📕</h3>
+        <p class="m">Игра где нужно решать задачи и т.д.</p>
+        <a href="index.html">Вернуться назад</a>
+        <h3 id="idd"></h3>
+        <pre id="console"></pre>
+        <span class="prompt">></span> <input type="text" id="input" autofocus>
+    </div>
+    <script>
+        const consoleC = document.getElementById("console");
+        const inputI = document.getElementById("input");
+
+        let GameStart = 'start';
+
+        function log(message) {
+            consoleC.textContent += `\n> ${message}`;
+            consoleC.scrollTop = consoleC.scrollHeight;
+        }
+
+        function gameScroll(event) {
+            if (event.key === 'Enter') {
+                const userInput = inputI.value.trim();
+                inputI.value = "";
+                processCommand(userInput);
+            }
+        }
+
+        function processCommand(command) {
+            switch (GameStart) {
+                case "start":
+                    if (command === "66 343") {
+                        GameStart = "english";
+                        log("Правильно!");
+                        log("Как будет на английском медведь?");
+                        log("1. bear, 2. beer, 3.brake");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "english":
+                    if (command === "bear") {
+                        GameStart = "gold";
+                        log("Правильно!");
+                        log("Как будет золото на английском?");
+                        log("1.blue, 2.gold, 3.drink");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "gold":
+                    if (command === "gold") {
+                        GameStart = "math";
+                        log("Правильно!");
+                        log("523 * 81 = ?");
+                        log("1. 40 555, 2. 42 833, 3. 42 363");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "math":
+                    if (command === "42 363") {
+                        GameStart = "kids";
+                        log("Правильно!");
+                        log("*Этот вопрос без вариантов ответа, напишите просто цифру в ответе");
+                        log("У семи братьев есть по сестре. Сколько в семье детей?");
+
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "kids":
+                    if (command === "8") {
+                        GameStart = "8";
+                        log("Правильно!");
+                        log("Самая маленькая страна в мире?");
+                        log("1.Лихтенштейн, 2.Ватикан, 3.Монако");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "8":
+                    if (command === "Ватикан") {
+                        GameStart = "V";
+                        log("Правильно!");
+                        log("Столица США?");
+                        log("1.Нью Йорк, 2.Сан-Франциско, 3.Вашингтон");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case 'V':
+                    if (command === "Вашингтон") {
+                        GameStart = "OAE";
+                        log("Правильно!");
+                        log("Где находится Дубай?");
+                        log("1.ОАЭ, 2.Египет, 3.Саудовская Аравия");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "OAE":
+                    if (command === "ОАЭ") {
+                        GameStart = "nut";
+                        log("Правильно!");
+                        log("Как на английском будет орех?");
+                        log("1.nut, 2.mustard, 3.sauce");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "nut":
+                    if (command === "nut") {
+                        GameStart = "diamond";
+                        log("Правильно!");
+                        log("Как будет алмаз по английски?");
+                        log("1.almaz, 2.diamond, 3.metal");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "diamond":
+                    if (command === "diamond") {
+                        GameStart = "primer";
+                        log("Правильно!");
+                        log("123 * 246 = ?");
+                        log("1.30 558, 2.29 258, 3.30 258");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "primer":
+                    if (command === "30 258") {
+                        GameStart = "So Bad";
+                        log("Правильно!");
+                        log("Как будет на русском So Good?");
+                        log("1.так хорошо, 2.так плохо, 3.нормально");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                case "So Bad":
+                    if (command === "так хорошо") {
+                        GameStart = "";
+                        log("Правильно!");
+                        log("You Win!");
+                        log("Вы выиграли, игра закончена");
+                    }
+                    else {
+                        log("Вы либо неправильно написали, либо ответ неправильный, напишите ещё раз");
+                    }
+                    break;
+                
+                
+
+            }
+        }
+
+        inputI.addEventListener('keydown', gameScroll);
+        restartGame();
+
+        function restartGame() {
+            GameStart = 'start';
+            consoleC.textContent = "";
+            log("образец: 23+12=?");
+            log("вы должны ответить: 35");
+            log("53689 + 12654 = ?");
+            log("1.66 433, 2.66 343, 3.65 233");
+        }
+
+    </script>
+</body>
+</html>
